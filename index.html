@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PaywallReader — read articles without the clutter</title>
+  <meta name="description" content="Paste a news article link and read it in a clean, distraction-free view. Strips overlays, pop-ups and soft paywalls." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%B0%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" id="brand-home" role="button" tabindex="0" title="Start over">📰 <span>PaywallReader</span></div>
+    <nav class="toolbar" aria-label="Reader controls">
+      <button id="font-dec" title="Smaller text" aria-label="Decrease text size">A−</button>
+      <button id="font-inc" title="Larger text" aria-label="Increase text size">A+</button>
+      <button id="theme-btn" title="Toggle dark mode" aria-label="Toggle dark mode">☾</button>
+      <button id="print-btn" title="Print / save as PDF" aria-label="Print">⎙</button>
+      <button id="reset-btn" title="Read another article" aria-label="New article">New</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- Landing / input -->
+    <section id="intro" class="intro">
+      <h1>Read past the paywall.</h1>
+      <p class="tagline">
+        Paste a news article link below. This strips the page down to just the
+        article — no overlays, no pop-ups, no clutter.
+      </p>
+
+      <form id="url-form" class="url-form" autocomplete="off">
+        <label class="visually-hidden" for="url-input">Article URL</label>
+        <input
+          id="url-input"
+          type="url"
+          inputmode="url"
+          spellcheck="false"
+          placeholder="https://example.com/2026/some-news-article"
+          required
+        />
+        <button type="submit" class="primary">Read</button>
+      </form>
+
+      <div id="status" class="status" role="status" aria-live="polite" hidden></div>
+
+      <button id="paste-toggle" class="link-btn" aria-expanded="false" aria-controls="paste-section">
+        Article won’t load? Paste the page’s HTML instead ⌄
+      </button>
+
+      <div id="paste-section" class="paste-section" hidden>
+        <p class="hint">
+          Open the article, view the page source (<kbd>Ctrl/Cmd</kbd>+<kbd>U</kbd>) or
+          select-all and copy the text, then paste it here. Filling in the URL
+          above too helps images load.
+        </p>
+        <form id="paste-form">
+          <label class="visually-hidden" for="html-input">Pasted HTML</label>
+          <textarea id="html-input" rows="8" spellcheck="false"
+            placeholder="<html> … paste the full page source here … </html>"></textarea>
+          <button type="submit" class="primary">Read pasted HTML</button>
+        </form>
+      </div>
+
+      <details class="about">
+        <summary>How it works &amp; what it can’t do</summary>
+        <p>
+          This is a 100% static site (it works great on GitHub Pages). When you
+          paste a link, your browser fetches the page through a public CORS
+          proxy, then runs Mozilla’s <strong>Readability</strong> engine — the
+          same one behind Firefox’s Reader Mode — to pull out just the article
+          text. It also reads any article text that sites embed for search
+          engines.
+        </p>
+        <p>
+          <strong>It works on “soft” paywalls</strong> — where the full article
+          is actually in the page but hidden behind an overlay or pop-up — and
+          on cluttered free articles you just want to read cleanly.
+        </p>
+        <p>
+          <strong>It cannot defeat a “hard” paywall</strong> where the server
+          never sends the article text to non-subscribers; no in-browser tool
+          can. Please use it responsibly and support journalism you value.
+        </p>
+      </details>
+    </section>
+
+    <!-- Result -->
+    <article id="reader" class="reader" hidden>
+      <h1 id="article-title" class="reader__title"></h1>
+      <div id="article-meta" class="reader__meta"></div>
+      <div id="article-content" class="reader__content"></div>
+    </article>
+  </main>
+
+  <footer class="footer">
+    <span>Static reader • hosted on GitHub Pages</span>
+  </footer>
+
+  <!-- Libraries. Both expose globals (Readability / DOMPurify) when loaded as
+       classic scripts. Version ranges resolve to the latest compatible patch. -->
+  <script src="https://cdn.jsdelivr.net/npm/@mozilla/readability@0.5/Readability.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
